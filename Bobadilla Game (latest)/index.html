@@ -1,0 +1,38 @@
+ <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://w3.org">
+<html>
+<head>
+  <style>
+
+        body {
+      background-image: url("bgimg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      margin: 0;
+      color: yellow;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+  </style>
+  <title>Full Frameset Layout</title>
+</head>
+
+<frameset rows="80px, *, 50px" frameborder="1" border="1">
+  
+  <frame src="header.html" name="header_frame" scrolling="no" noresize>
+  
+  <frameset cols="200px, *">
+    <frame src="sidebar.html" name="sidebar_frame" noresize>
+    <frame src="main.html" name="main_frame">
+  </frameset>
+  
+  <frame src="footer.html" name="footer_frame" scrolling="no" noresize>
+
+  <noframes>
+    <body>Your browser does not support frames.</body>
+  </noframes>
+</frameset>
+</html>
