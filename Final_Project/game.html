@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEduGames.com</title>
+  <link rel="stylesheet" href="Styles.css">
+</head>
+<body id="top">
+
+<div class="header">
+  <img src="logo.jfif" alt="Logo" class="header-logo">
+  <div class="header-badge"> Brain Training &amp; Arithmetic </div>
+  <h1>KEduGames.com</h1>
+</div>
+
+
+  <div class="topnav">
+    <a href="file:///C:/Users/ACLC/Desktop/JAVA%20TECH/SubPage1.html">More Games</a>
+    <a href="file:///C:/Users/ACLC/Desktop/JAVA%20TECH/SubPage2.html">Our Creations</a>
+    <a href="#">Check Us</a>
+    <a href="#" style="float:right">Creators</a>
+  </div>
+
+  <div class="row">
+    <div class="middlecolumn">
+      <div class="brick-card">
+        <div class="game-box">
+          <h2>Easy Math test</h2>
+          <div class="stats">
+            <span>Score: <span id="score">0</span></span>
+            <span>Streak: <span id="streak">0</span></span>
+          </div>
+          
+          <div class="problem" id="question">5 + 7 = ?</div>
+          
+          <div>
+            <input type="number" id="answerInput" placeholder="Answer" onkeypress="handleEnter(event)" />
+            <button onclick="checkAnswer()">Submit</button>
+          </div>
+          
+          <div id="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <h3>Simple Math Game</h3>
+    <p style="margin: 0; font-size: 14px; color: #cbd5e1;">Keep practicing daily to master mental arithmetic!</p>
+    <div class="footer-bottom">
+      &copy; 2026 Math Arithmetic Game. All rights reserved.<br> Calamba City, Laguna , Philippines <br> +639464267701
+      <a href="#top">Back to Top.</a>
+    </div>
+  </div>
+
+  <script>
+    let score = 0;
+    let streak = 0;
+    let correctAnswer = 12;
+
+    function generateProblem() {
+      const operators = ['+', '-', '×'];
+      const op = operators[Math.floor(Math.random() * operators.length)];
+      let num1, num2;
+
+      if (op === '+') {
+        num1 = Math.floor(Math.random() * 20) + 1;
+        num2 = Math.floor(Math.random() * 20) + 1;
+        correctAnswer = num1 + num2;
+      } else if (op === '-') {
+        num1 = Math.floor(Math.random() * 20) + 10;
+        num2 = Math.floor(Math.random() * num1) + 1;
+        correctAnswer = num1 - num2;
+      } else {
+        num1 = Math.floor(Math.random() * 12) + 1;
+        num2 = Math.floor(Math.random() * 12) + 1;
+        correctAnswer = num1 * num2;
+      }
+
+      document.getElementById('question').textContent = `${num1} ${op} ${num2} = ?`;
+      document.getElementById('answerInput').value = '';
+      document.getElementById('answerInput').focus();
+    }
+
+    function checkAnswer() {
+      const userAnswer = parseInt(document.getElementById('answerInput').value, 10);
+      const feedback = document.getElementById('feedback');
+
+      if (isNaN(userAnswer)) {
+        feedback.style.color = '#fde047';
+        feedback.textContent = 'Please enter a number!';
+        return;
+      }
+
+      if (userAnswer === correctAnswer) {
+        score += 10;
+        streak += 1;
+        feedback.style.color = '#4ade80';
+        feedback.textContent = '✅ Correct! Great job!';
+      } else {
+        streak = 0;
+        feedback.style.color = '#f87171';
+        feedback.textContent = `❌ Oops! The right answer was ${correctAnswer}.`;
+      }
+
+      document.getElementById('score').textContent = score;
+      document.getElementById('streak').textContent = streak;
+      generateProblem();
+    }
+
+    function handleEnter(event) {
+      if (event.key === 'Enter') {
+        checkAnswer();
+      }
+    }
+  </script>
+
+</body>
+</html>
